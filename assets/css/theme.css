@@ -24,6 +24,16 @@ a { text-underline-offset: 3px; }
 	--bs-btn-disabled-bg: var(--bizst-primary);
 	--bs-btn-disabled-border-color: var(--bizst-primary);
 }
+.btn-outline-primary {
+	--bs-btn-color: var(--bizst-primary);
+	--bs-btn-border-color: var(--bizst-primary);
+	--bs-btn-hover-color: #fff;
+	--bs-btn-hover-bg: var(--bizst-primary);
+	--bs-btn-hover-border-color: var(--bizst-primary);
+	--bs-btn-active-color: #fff;
+	--bs-btn-active-bg: var(--bizst-primary);
+	--bs-btn-active-border-color: var(--bizst-primary);
+}
 .text-primary { color: var(--bizst-primary) !important; }
 .bg-primary { background-color: var(--bizst-primary) !important; }
 .pagination { --bs-pagination-active-bg: var(--bizst-primary); --bs-pagination-active-border-color: var(--bizst-primary); --bs-pagination-color: var(--bizst-primary); }
@@ -60,9 +70,8 @@ a { text-underline-offset: 3px; }
 .hero {
 	padding: var(--bizst-section) 0;
 	background:
-		radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--bizst-accent) 18%, transparent), transparent 45%),
-		radial-gradient(circle at 10% 90%, color-mix(in srgb, var(--bizst-primary) 14%, transparent), transparent 45%),
-		#f8fafc;
+		radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--bizst-primary) 9%, transparent), transparent 50%),
+		linear-gradient(180deg, #f8fafc, #eef2f7);
 }
 .hero .lead { color: #4b5563; max-width: 40rem; }
 
@@ -93,7 +102,9 @@ a { text-underline-offset: 3px; }
 .entry-content { max-width: 46rem; font-size: 1.0625rem; line-height: 1.75; }
 .entry-content img { max-width: 100%; height: auto; border-radius: .75rem; }
 .entry-content h2, .entry-content h3 { margin-top: 2rem; }
-.entry-content .alignwide { max-width: none; }
+/* Wide and full-width blocks break out of the text column. */
+.entry-content > .alignwide { width: min(72rem, calc(100vw - 2rem)); max-width: none; margin-left: 50%; transform: translateX(-50%); }
+.entry-content > .alignfull { width: 100vw; max-width: none; margin-left: 50%; transform: translateX(-50%); }
 .cat-links a { color: var(--bizst-primary); text-decoration: none; font-weight: 600; }
 .tag-links a {
 	display: inline-block;
