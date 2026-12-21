@@ -1,0 +1,153 @@
+/* Business Starter: theme styles on top of Bootstrap 5.
+   Colours come from the Customizer as CSS variables (see inc/enqueue.php). */
+
+:root {
+	--bizst-radius: 1rem;
+	--bizst-section: clamp(3rem, 7vw, 6rem);
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	color: #1f2937;
+}
+
+a { text-underline-offset: 3px; }
+
+/* Bootstrap's .btn-primary uses compiled colours, so point it at the Customizer colour. */
+.btn-primary {
+	--bs-btn-bg: var(--bizst-primary);
+	--bs-btn-border-color: var(--bizst-primary);
+	--bs-btn-hover-bg: color-mix(in srgb, var(--bizst-primary) 85%, #000);
+	--bs-btn-hover-border-color: color-mix(in srgb, var(--bizst-primary) 85%, #000);
+	--bs-btn-active-bg: color-mix(in srgb, var(--bizst-primary) 75%, #000);
+	--bs-btn-active-border-color: color-mix(in srgb, var(--bizst-primary) 75%, #000);
+	--bs-btn-disabled-bg: var(--bizst-primary);
+	--bs-btn-disabled-border-color: var(--bizst-primary);
+}
+.text-primary { color: var(--bizst-primary) !important; }
+.bg-primary { background-color: var(--bizst-primary) !important; }
+.pagination { --bs-pagination-active-bg: var(--bizst-primary); --bs-pagination-active-border-color: var(--bizst-primary); --bs-pagination-color: var(--bizst-primary); }
+
+/* Skip link */
+.skip-link {
+	position: absolute;
+	top: .5rem;
+	left: .5rem;
+	z-index: 1100;
+	background: #fff;
+	padding: .5rem 1rem;
+	border-radius: .5rem;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
+}
+
+/* Top bar */
+.topbar { background: var(--bizst-dark); color: #e5e7eb; }
+.topbar a { color: #e5e7eb; text-decoration: none; }
+.topbar a:hover { color: #fff; }
+
+/* Header */
+.site-header .navbar { transition: box-shadow .2s ease; }
+.site-header.is-scrolled .navbar { box-shadow: 0 6px 20px -12px rgba(0, 0, 0, .35); }
+.navbar-brand .site-title { font-weight: 700; font-size: 1.35rem; color: var(--bizst-dark); }
+.navbar-brand img { max-height: 48px; width: auto; }
+.navbar .nav-link { font-weight: 500; }
+.navbar .nav-link.active, .navbar .nav-link:hover { color: var(--bizst-primary); }
+.dropdown-item.active, .dropdown-item:active { background-color: var(--bizst-primary); }
+
+/* Sections */
+.section { padding: var(--bizst-section) 0; }
+.section-title { font-weight: 700; }
+.hero {
+	padding: var(--bizst-section) 0;
+	background:
+		radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--bizst-accent) 18%, transparent), transparent 45%),
+		radial-gradient(circle at 10% 90%, color-mix(in srgb, var(--bizst-primary) 14%, transparent), transparent 45%),
+		#f8fafc;
+}
+.hero .lead { color: #4b5563; max-width: 40rem; }
+
+.service-card, .post-card, .testimonial {
+	border: 1px solid #e5e7eb;
+	border-radius: var(--bizst-radius);
+	overflow: hidden;
+	transition: transform .15s ease, box-shadow .15s ease;
+}
+.service-card:hover, .post-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 14px 30px -18px rgba(17, 24, 39, .35);
+}
+.service-card .stretched-link { color: var(--bizst-primary); text-decoration: none; }
+.testimonial blockquote p { font-size: 1.05rem; }
+.testimonial blockquote p::before { content: "\201C"; color: var(--bizst-accent); font-size: 2rem; line-height: 0; vertical-align: -.4em; margin-right: .15rem; }
+
+.cta-band { background: var(--bizst-dark); color: #f9fafb; }
+.cta-band .lead { color: #d1d5db; max-width: 40rem; }
+
+/* Page header band */
+.page-header-band { background: #f3f4f6; padding: 2.25rem 0; border-bottom: 1px solid #e5e7eb; }
+.page-header-band .breadcrumb a { color: #4b5563; text-decoration: none; }
+.page-header-band .breadcrumb a:hover { color: var(--bizst-primary); }
+.page-title { font-weight: 700; }
+
+/* Content */
+.entry-content { max-width: 46rem; font-size: 1.0625rem; line-height: 1.75; }
+.entry-content img { max-width: 100%; height: auto; border-radius: .75rem; }
+.entry-content h2, .entry-content h3 { margin-top: 2rem; }
+.entry-content .alignwide { max-width: none; }
+.cat-links a { color: var(--bizst-primary); text-decoration: none; font-weight: 600; }
+.tag-links a {
+	display: inline-block;
+	margin: 0 .35rem .35rem 0;
+	padding: .2rem .7rem;
+	border: 1px solid #e5e7eb;
+	border-radius: 99px;
+	font-size: .875rem;
+	text-decoration: none;
+	color: #374151;
+}
+.author-box { background: #f3f4f6; }
+.post-navigation { margin-top: 3rem; }
+.post-navigation .nav-links { display: flex; justify-content: space-between; gap: 1rem; }
+.post-navigation a { text-decoration: none; color: #111827; font-weight: 600; }
+.comment-list .comment-body { padding: 1rem 0; border-bottom: 1px solid #e5e7eb; }
+.comment-list .children { list-style: none; padding-left: 2rem; }
+.comment-form input[type="text"], .comment-form input[type="email"], .comment-form input[type="url"], .comment-form textarea {
+	display: block;
+	width: 100%;
+	padding: .5rem .75rem;
+	border: 1px solid #d1d5db;
+	border-radius: .5rem;
+}
+
+/* Widgets (classic widgets use .widget-title; block widgets print their own h2) */
+.widget .widget-title, .widget h2.wp-block-heading, .widget .wp-block-search__label { font-family: inherit; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .75rem; }
+.widget ul { list-style: none; padding: 0; margin: 0; }
+.widget li { padding: .35rem 0; border-bottom: 1px dashed #e5e7eb; }
+.widget a { text-decoration: none; }
+
+/* Footer */
+.site-footer { background: var(--bizst-dark); color: #d1d5db; }
+.site-footer .widget-title { color: #fff; }
+.site-footer a { color: #e5e7eb; text-decoration: none; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+.site-footer .widget li { border-color: rgba(255, 255, 255, .1); }
+.footer-menu li { padding: .25rem 0; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, .1); }
+.social-link { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, .08); }
+.topbar .social-link { width: 24px; height: 24px; background: transparent; }
+
+/* Back to top */
+.back-to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 1000; border-radius: 50%; width: 44px; height: 44px; padding: 0; }
+
+/* WordPress core classes */
+.alignleft { float: left; margin: .25rem 1.5rem 1rem 0; }
+.alignright { float: right; margin: .25rem 0 1rem 1.5rem; }
+.aligncenter { display: block; margin-left: auto; margin-right: auto; }
+.wp-caption-text, .wp-element-caption { font-size: .875rem; color: #6b7280; text-align: center; margin-top: .5rem; }
+.sticky .card-title::after { content: " \2605"; color: var(--bizst-accent); }
+.bypostauthor > .comment-body .fn { color: var(--bizst-primary); }
+.gallery-caption { font-size: .875rem; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
