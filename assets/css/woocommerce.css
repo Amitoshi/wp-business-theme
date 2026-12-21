@@ -1,0 +1,48 @@
+/* Business Starter: WooCommerce pages. Loaded only on shop, product, cart, checkout and account pages. */
+
+.bizst-shop .woocommerce-products-header__title { font-weight: 700; }
+
+.woocommerce ul.products li.product {
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 1rem;
+	padding: 1rem;
+	transition: box-shadow .15s ease, transform .15s ease;
+}
+.woocommerce ul.products li.product:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(17, 24, 39, .35); }
+.woocommerce ul.products li.product a img { border-radius: .75rem; }
+.woocommerce ul.products li.product .woocommerce-loop-product__title { font-size: 1rem; font-weight: 600; color: #111827; }
+.woocommerce ul.products li.product .price { color: var(--bizst-primary); font-weight: 700; }
+.woocommerce ul.products li.product .button { margin-top: .5rem; }
+
+.woocommerce span.onsale { background: var(--bizst-accent); min-height: 2.6em; min-width: 2.6em; line-height: 2.6; }
+
+.woocommerce div.product .product_title { font-weight: 700; }
+.woocommerce div.product p.price, .woocommerce div.product span.price { color: var(--bizst-primary); font-weight: 700; font-size: 1.5rem; }
+.woocommerce div.product div.images img { border-radius: 1rem; }
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active { border-bottom-color: #fff; }
+
+/* Use the theme's primary colour on WooCommerce buttons. */
+.woocommerce a.button, .woocommerce button.button, .woocommerce input.button, .woocommerce #respond input#submit,
+.woocommerce a.button.alt, .woocommerce button.button.alt, .woocommerce input.button.alt {
+	background-color: var(--bizst-primary);
+	border-color: var(--bizst-primary);
+	color: #fff;
+	border-radius: .5rem;
+	font-weight: 600;
+}
+.woocommerce a.button:hover, .woocommerce button.button:hover, .woocommerce a.button.alt:hover, .woocommerce button.button.alt:hover {
+	background-color: color-mix(in srgb, var(--bizst-primary) 85%, #000);
+	color: #fff;
+}
+
+.woocommerce-message, .woocommerce-info { border-top-color: var(--bizst-primary); }
+.woocommerce-message::before, .woocommerce-info::before { color: var(--bizst-primary); }
+
+.header-cart .badge { position: absolute; top: -6px; right: -8px; font-size: .7rem; }
+
+.bizst-shop .breadcrumb a { color: #4b5563; text-decoration: none; }
+.bizst-shop .breadcrumb a:hover { color: var(--bizst-primary); }
+.woocommerce .price ins, .woocommerce .price del { text-decoration-thickness: 1px; }
+.woocommerce .price ins { text-decoration: none; }
+.woocommerce div.product .product_meta a { text-decoration: none; }
