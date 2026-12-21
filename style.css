@@ -1,0 +1,20 @@
+/*
+Theme Name: Business Starter
+Theme URI: https://github.com/Amitoshi/wp-business-theme
+Author: Amit Jyoti Shaw
+Author URI: https://amitjyotishaw.com
+Description: A classic WordPress business theme built from scratch with Bootstrap 5. Customizer options for colours, header, hero, services, testimonials and call to action; Bootstrap navigation with dropdowns; blog templates; WooCommerce support.
+Version: 1.0.0
+Requires at least: 6.2
+Tested up to: 7.2
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: business-starter
+Tags: business, blog, e-commerce, custom-logo, custom-menu, featured-images, theme-options, threaded-comments, translation-ready, two-columns, right-sidebar
+
+Business Starter is distributed under the terms of the GNU GPL v2 or later.
+Bootstrap is (c) The Bootstrap Authors, MIT License.
+
+All theme styles live in assets/css/theme.css. This file holds the theme header.
+*/
